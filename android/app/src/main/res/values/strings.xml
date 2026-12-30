@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dogasur</string>
+    <string name="ride_channel_name">Ride status</string>
+    <string name="ride_channel_description">Speed, battery, and progress during a ride.</string>
+</resources>

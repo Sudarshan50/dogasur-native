@@ -1,0 +1,895 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		05C09EC688C0B0CDA80A6A7B /* DogasurApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52637E029AD626E1B74828C5 /* DogasurApp.swift */; };
+		E3CCDC660E72EE2E52EEBF97 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = C327C3A2FDF13903C1176730 /* AppConfig.swift */; };
+		F5D66A64AFB6E47048C9F405 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666D17376FCEB79361D3AC68 /* AppContainer.swift */; };
+		87B99905638F503E8F227FDC /* ApiAuthGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC82FB2A793233F853E34334 /* ApiAuthGateway.swift */; };
+		59AE9664ED2D328C48D28D00 /* AuthApiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F7D9862BE8222356A9FAFAD /* AuthApiClient.swift */; };
+		DB545D221EE3994E84D6CA77 /* KeychainTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CE96D557AEAE07C596D77DE /* KeychainTokenStore.swift */; };
+		6A7598C34E39577636E8E3BD /* CoreBluetoothClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C453ADE62B3883C9EDF6D41E /* CoreBluetoothClient.swift */; };
+		B0AFEF7808ABECC62D023E7B /* AesCbc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B45F64B9FC27B24AFB89AD /* AesCbc.swift */; };
+		65E24AB34E0CB9261A0CA3A7 /* AesCcm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33097CB98C0086FF8069F6F4 /* AesCcm.swift */; };
+		119652650FC0719834DF4EFB /* AesCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81229E339981A01B6E57A94 /* AesCore.swift */; };
+		33EABF1B54E2512903BEC848 /* ByteEncoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760C5ADA455CAF588C77BB87 /* ByteEncoding.swift */; };
+		3106E56262F792F985DD3539 /* Crc16.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56C7BAF711CC85352CA52344 /* Crc16.swift */; };
+		CC9F3C2A341D9CC7C276A286 /* VehicleTelemetryParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A601EB55DDB1F25D80280C5 /* VehicleTelemetryParser.swift */; };
+		E2AB0FB316CA01D8844AF0CD /* YcConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5511B4A5935FC474BA157CD /* YcConstants.swift */; };
+		2D6C46B13A337E21784ED545 /* YcSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5222C0AD58C15D7A6547EB0B /* YcSession.swift */; };
+		80927D1E5111A9DC435855E3 /* ApiRideGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC9B9086E463DB40792B805 /* ApiRideGateway.swift */; };
+		FA347EECD59E99D58E09B726 /* Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = D71F70118BD7D6497ECC56C7 /* Clock.swift */; };
+		F76B4E62501BD629425673F4 /* AuthGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF07BE69C7C014D9CD3B1D08 /* AuthGateway.swift */; };
+		541EBD99F77E03B0ECBE1AD6 /* BleClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C71C0AFE8265F4EC805D8DE /* BleClient.swift */; };
+		E3F1D9F75013BE15D9A8A3E9 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D39AAAD258BF9CBE4EA4195 /* Logger.swift */; };
+		03FE65760A89A2D63ADFDDE2 /* RideGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B79A34D48F3531C76F7B711 /* RideGateway.swift */; };
+		6BDFA4835F4DDA727D81733A /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963049AEA101D31EA2A8D25E /* Account.swift */; };
+		4302FDC6AAFBCA5FF16DFD2F /* BleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD4A08D05D94117C647221F8 /* BleModels.swift */; };
+		CAD81E7AFB5412C8E20A14AA /* LogEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3BB66B1EF422C736E370853 /* LogEntry.swift */; };
+		4F5433D499AE3763C899CADB /* Ride.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9948008F8131D6EF8AE6B9A7 /* Ride.swift */; };
+		041C34FEF7DF54DE7D3E738F /* VehicleTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B2788EA9129DD8BCD9E1D9 /* VehicleTelemetry.swift */; };
+		207EE6D628157B7E5087F6E2 /* FileLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1065C22837CFC2E6F0F344E /* FileLogStore.swift */; };
+		BD6D5F555093437F92EE1054 /* LogBus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD840572C55F693A241C8677 /* LogBus.swift */; };
+		6A08E309BCE21D126ABF1B88 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 613FF593A7327CF17906D853 /* Motion.swift */; };
+		C4F54D62B5F29161703404C7 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4123C0EA4CF460B0C4442AAE /* RootView.swift */; };
+		1E67E25B89EB497BCAD34FEB /* AppButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81ECBE8DC1C577A3A07E39C5 /* AppButton.swift */; };
+		B497DE35BB80E4926967D821 /* AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA22602F518BC1D50BE0E464 /* AvatarView.swift */; };
+		DA577F01A0AEF32BD692F08B /* BottomSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A06AE930E80CF4B4E253F40 /* BottomSheet.swift */; };
+		7FDBE62B3C376F8DECA5415B /* BrandMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92AA8F77C0FF3BF91207E2A0 /* BrandMark.swift */; };
+		A2D48075796DA2064E445247 /* DockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D59A6234E131A62BFCA077C /* DockView.swift */; };
+		927CD5D88FDF5C99D828122E /* HoldButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B33C8492AFDE9ABEA8CE316 /* HoldButton.swift */; };
+		F92F5DAE9BFA2562A7DA74C0 /* IconButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D0587ABBE468572E62269D2 /* IconButton.swift */; };
+		7DF71CF002C6376571A177E0 /* InstrumentDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305198A26A5965D6E516874A /* InstrumentDial.swift */; };
+		9ACBD67500854F9902AA1B0A /* LabeledField.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EA77F01FFF59EC1B7BB7D0 /* LabeledField.swift */; };
+		CF862B2CD4C070EC3EB3B1CD /* ListGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEB763C13E4F8E6E62C9E5A8 /* ListGroup.swift */; };
+		7ECFBD0A688B5F54663B3A58 /* NoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D993D1D900E3F133FFF0838 /* NoticeView.swift */; };
+		C5DD22D71EAB86A8F495D30D /* ScreenHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EE7D0301FDFFB133E466730 /* ScreenHeader.swift */; };
+		718854A7B9D09F4A0B94E6D5 /* SearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2739A161A7DF56893AA46A62 /* SearchField.swift */; };
+		B6331ADE9AF4B9932AF4DA5C /* SegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CDE5CC45C300F88993CC24A /* SegmentedControl.swift */; };
+		B22F71F459843162ED319EDA /* SignalBars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CAF28D666D5135613D8A3B5 /* SignalBars.swift */; };
+		A28AF899E7BF0C3422058549 /* StatusPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8593D99E7D7DB3754D8A494 /* StatusPill.swift */; };
+		22BF47B065FFCDF95DD69C67 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F7912721918BF56761C631B /* Haptics.swift */; };
+		21EB60EA79310502D9EDEFAC /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91688C23B462108B42EB45B /* Formatting.swift */; };
+		0FC5B3326EDAC7DC4397DA8E /* AccountPanelScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125FDA64FEED722B7441B695 /* AccountPanelScreen.swift */; };
+		1098E542B32F6E679ACA5CB2 /* AuthScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC55D939A651C0E180C0566 /* AuthScreen.swift */; };
+		E3062B185B7966DD642BBFAF /* BootScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = D994AB1BAC383B2839B30428 /* BootScreen.swift */; };
+		2FEB34B36AC3A827FCD08FE7 /* FleetScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86B994011C4A6DADFC43ED19 /* FleetScreen.swift */; };
+		7F9F77752F3DADB4497B5791 /* NearbyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71E890C5F7859904B76E3C65 /* NearbyScreen.swift */; };
+		545A6B09F50EE87325CD2545 /* RideScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310156D8D64189095BEE73A5 /* RideScreen.swift */; };
+		DC20682382DB32413F607DE9 /* RidesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4C682BF837A25C1BCA31927 /* RidesScreen.swift */; };
+		D93D71A5801FF1F8B48BEEB7 /* UsersScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF80FB2885BDC930B97083C1 /* UsersScreen.swift */; };
+		EEEBCCF8D38FAB32CA75619B /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDCA8C3D8F7C19F9428BFC2A /* AuthStore.swift */; };
+		510A1A4351337F42F15D24CF /* BleAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 062D0012D771B58417306D64 /* BleAccessStore.swift */; };
+		5238FD9B1898F9BCA8451558 /* FleetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D9F041017EAD021FA4C0C3 /* FleetStore.swift */; };
+		2F643CD68C08CEC26926D5AD /* RideLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248918A7D50CB9D3BB7DE9F9 /* RideLogStore.swift */; };
+		EE1AC87AC39F601D7188F3C7 /* RideStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D9126B7753EEC38345721D /* RideStore.swift */; };
+		A422CF2BD0F6307BD7EAE713 /* ShareLogsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F20E21A4E372BF26C68D36 /* ShareLogsStore.swift */; };
+		EBD1125C62B4D469081D0BEE /* TelemetryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5BD1B07C7815DB81851E0A /* TelemetryStore.swift */; };
+		56F10AFDF48D307245FDAE1C /* FrameReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A854BB954B05CA9D77CA977 /* FrameReader.swift */; };
+		C688FBB3A706632B78D1CC5C /* LockObservation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C763C6B5ACDE7A2FF06DE4C0 /* LockObservation.swift */; };
+		79A78235C82B9FF4215CFC89 /* RideEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EA84AE42DD9C35CDE8682B0 /* RideEngine.swift */; };
+		37AFB3B29F8D875C4E338119 /* RideIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A4980D571017338CA6AF64C /* RideIntent.swift */; };
+		E6C63901D6EF8BECBAA0B40C /* RideKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E0A0DA26CC3471353EA333F /* RideKeeper.swift */; };
+		437DA6C310FEAE4510E1C07F /* RideLiveStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C140669DB5B9768C53B5E31 /* RideLiveStatus.swift */; };
+		DDCA2B487A1B9A4893F6520D /* RideOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFB6CAABF538FD41EB9C01CE /* RideOutbox.swift */; };
+		F8F59CCF3E5CE0A9A5212445 /* RideReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6045EAD9BB70877D045DCE8B /* RideReporter.swift */; };
+		8082D60B525D59474DC33142 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EC05DD1398FD960AA0EA31E /* Theme.swift */; };
+		F504198EF554BD24DF7E2CD8 /* RideAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0459C63926CD9BD2DCF66CB5 /* RideAttributes.swift */; };
+		E9D63755D584DB8D2B5698A0 /* RideLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2B38A5C5F3F8ECF4A64A99 /* RideLiveActivityView.swift */; };
+		5ABED6F63066492C244931DB /* RideWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A72603BC02086E74F19C444 /* RideWidgetBundle.swift */; };
+		E49BCC03D51D6C82774CC50F /* RideAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0459C63926CD9BD2DCF66CB5 /* RideAttributes.swift */; };
+		295951D034DE566A89B88568 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DE92425458CE1CD42C4BEB8D /* Assets.xcassets */; };
+		0914D3F140A47BD4EFEE91FB /* RideWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 1B442E42980596EBCD246D51 /* RideWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		739A6A3F4C1C3074278D4186 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0661F517A86C8F5C87C0EDBA;
+			remoteInfo = RideWidgetExtension;
+		};
+		84337AD8D27FCD69AF2C4FC2 /* Dogasur.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dogasur.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1B442E42980596EBCD246D51 /* RideWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = RideWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		52637E029AD626E1B74828C5 /* DogasurApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DogasurApp.swift; sourceTree = "<group>"; };
+		DE92425458CE1CD42C4BEB8D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C327C3A2FDF13903C1176730 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		666D17376FCEB79361D3AC68 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		BC82FB2A793233F853E34334 /* ApiAuthGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiAuthGateway.swift; sourceTree = "<group>"; };
+		6F7D9862BE8222356A9FAFAD /* AuthApiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthApiClient.swift; sourceTree = "<group>"; };
+		8CE96D557AEAE07C596D77DE /* KeychainTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTokenStore.swift; sourceTree = "<group>"; };
+		C453ADE62B3883C9EDF6D41E /* CoreBluetoothClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreBluetoothClient.swift; sourceTree = "<group>"; };
+		87B45F64B9FC27B24AFB89AD /* AesCbc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AesCbc.swift; sourceTree = "<group>"; };
+		33097CB98C0086FF8069F6F4 /* AesCcm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AesCcm.swift; sourceTree = "<group>"; };
+		E81229E339981A01B6E57A94 /* AesCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AesCore.swift; sourceTree = "<group>"; };
+		760C5ADA455CAF588C77BB87 /* ByteEncoding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteEncoding.swift; sourceTree = "<group>"; };
+		56C7BAF711CC85352CA52344 /* Crc16.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Crc16.swift; sourceTree = "<group>"; };
+		2A601EB55DDB1F25D80280C5 /* VehicleTelemetryParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleTelemetryParser.swift; sourceTree = "<group>"; };
+		E5511B4A5935FC474BA157CD /* YcConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YcConstants.swift; sourceTree = "<group>"; };
+		5222C0AD58C15D7A6547EB0B /* YcSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YcSession.swift; sourceTree = "<group>"; };
+		9CC9B9086E463DB40792B805 /* ApiRideGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiRideGateway.swift; sourceTree = "<group>"; };
+		D71F70118BD7D6497ECC56C7 /* Clock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clock.swift; sourceTree = "<group>"; };
+		DF07BE69C7C014D9CD3B1D08 /* AuthGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthGateway.swift; sourceTree = "<group>"; };
+		8C71C0AFE8265F4EC805D8DE /* BleClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BleClient.swift; sourceTree = "<group>"; };
+		3D39AAAD258BF9CBE4EA4195 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		3B79A34D48F3531C76F7B711 /* RideGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideGateway.swift; sourceTree = "<group>"; };
+		963049AEA101D31EA2A8D25E /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
+		CD4A08D05D94117C647221F8 /* BleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BleModels.swift; sourceTree = "<group>"; };
+		F3BB66B1EF422C736E370853 /* LogEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogEntry.swift; sourceTree = "<group>"; };
+		9948008F8131D6EF8AE6B9A7 /* Ride.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ride.swift; sourceTree = "<group>"; };
+		F0B2788EA9129DD8BCD9E1D9 /* VehicleTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleTelemetry.swift; sourceTree = "<group>"; };
+		FD67A8732C43C01293203B6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B1065C22837CFC2E6F0F344E /* FileLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileLogStore.swift; sourceTree = "<group>"; };
+		BD840572C55F693A241C8677 /* LogBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogBus.swift; sourceTree = "<group>"; };
+		81ECBE8DC1C577A3A07E39C5 /* AppButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppButton.swift; sourceTree = "<group>"; };
+		DA22602F518BC1D50BE0E464 /* AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarView.swift; sourceTree = "<group>"; };
+		3A06AE930E80CF4B4E253F40 /* BottomSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomSheet.swift; sourceTree = "<group>"; };
+		92AA8F77C0FF3BF91207E2A0 /* BrandMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandMark.swift; sourceTree = "<group>"; };
+		5D59A6234E131A62BFCA077C /* DockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockView.swift; sourceTree = "<group>"; };
+		7B33C8492AFDE9ABEA8CE316 /* HoldButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoldButton.swift; sourceTree = "<group>"; };
+		9D0587ABBE468572E62269D2 /* IconButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconButton.swift; sourceTree = "<group>"; };
+		305198A26A5965D6E516874A /* InstrumentDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentDial.swift; sourceTree = "<group>"; };
+		A9EA77F01FFF59EC1B7BB7D0 /* LabeledField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabeledField.swift; sourceTree = "<group>"; };
+		FEB763C13E4F8E6E62C9E5A8 /* ListGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListGroup.swift; sourceTree = "<group>"; };
+		6D993D1D900E3F133FFF0838 /* NoticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeView.swift; sourceTree = "<group>"; };
+		6EE7D0301FDFFB133E466730 /* ScreenHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenHeader.swift; sourceTree = "<group>"; };
+		2739A161A7DF56893AA46A62 /* SearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchField.swift; sourceTree = "<group>"; };
+		8CDE5CC45C300F88993CC24A /* SegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentedControl.swift; sourceTree = "<group>"; };
+		9CAF28D666D5135613D8A3B5 /* SignalBars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalBars.swift; sourceTree = "<group>"; };
+		D8593D99E7D7DB3754D8A494 /* StatusPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPill.swift; sourceTree = "<group>"; };
+		8F7912721918BF56761C631B /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		F91688C23B462108B42EB45B /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
+		613FF593A7327CF17906D853 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		4123C0EA4CF460B0C4442AAE /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		125FDA64FEED722B7441B695 /* AccountPanelScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountPanelScreen.swift; sourceTree = "<group>"; };
+		4EC55D939A651C0E180C0566 /* AuthScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthScreen.swift; sourceTree = "<group>"; };
+		D994AB1BAC383B2839B30428 /* BootScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BootScreen.swift; sourceTree = "<group>"; };
+		86B994011C4A6DADFC43ED19 /* FleetScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FleetScreen.swift; sourceTree = "<group>"; };
+		71E890C5F7859904B76E3C65 /* NearbyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyScreen.swift; sourceTree = "<group>"; };
+		310156D8D64189095BEE73A5 /* RideScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideScreen.swift; sourceTree = "<group>"; };
+		F4C682BF837A25C1BCA31927 /* RidesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RidesScreen.swift; sourceTree = "<group>"; };
+		DF80FB2885BDC930B97083C1 /* UsersScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsersScreen.swift; sourceTree = "<group>"; };
+		BDCA8C3D8F7C19F9428BFC2A /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
+		062D0012D771B58417306D64 /* BleAccessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BleAccessStore.swift; sourceTree = "<group>"; };
+		93D9F041017EAD021FA4C0C3 /* FleetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FleetStore.swift; sourceTree = "<group>"; };
+		248918A7D50CB9D3BB7DE9F9 /* RideLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideLogStore.swift; sourceTree = "<group>"; };
+		39D9126B7753EEC38345721D /* RideStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideStore.swift; sourceTree = "<group>"; };
+		A6F20E21A4E372BF26C68D36 /* ShareLogsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareLogsStore.swift; sourceTree = "<group>"; };
+		1F5BD1B07C7815DB81851E0A /* TelemetryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryStore.swift; sourceTree = "<group>"; };
+		3A854BB954B05CA9D77CA977 /* FrameReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameReader.swift; sourceTree = "<group>"; };
+		C763C6B5ACDE7A2FF06DE4C0 /* LockObservation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockObservation.swift; sourceTree = "<group>"; };
+		2EA84AE42DD9C35CDE8682B0 /* RideEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideEngine.swift; sourceTree = "<group>"; };
+		6A4980D571017338CA6AF64C /* RideIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideIntent.swift; sourceTree = "<group>"; };
+		1E0A0DA26CC3471353EA333F /* RideKeeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideKeeper.swift; sourceTree = "<group>"; };
+		3C140669DB5B9768C53B5E31 /* RideLiveStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideLiveStatus.swift; sourceTree = "<group>"; };
+		BFB6CAABF538FD41EB9C01CE /* RideOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideOutbox.swift; sourceTree = "<group>"; };
+		6045EAD9BB70877D045DCE8B /* RideReporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideReporter.swift; sourceTree = "<group>"; };
+		6EC05DD1398FD960AA0EA31E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		03BF30F7E3E62509F1F82572 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0459C63926CD9BD2DCF66CB5 /* RideAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideAttributes.swift; sourceTree = "<group>"; };
+		AF2B38A5C5F3F8ECF4A64A99 /* RideLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideLiveActivityView.swift; sourceTree = "<group>"; };
+		6A72603BC02086E74F19C444 /* RideWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RideWidgetBundle.swift; sourceTree = "<group>"; };
+		CB82E646F88DBD8B4E123910 /* Dogasur */ = {
+			isa = PBXGroup;
+			children = (
+				09403E95A1B1E630DB5DD114 /* App */,
+				DF16D274BBA67A62C2C2B8B6 /* Config */,
+				C9FDE074335E75C59DCDE1C7 /* DI */,
+				75E89AF567F2F420CD137DE9 /* Data */,
+				238BE461257E49B461951B80 /* Domain */,
+				1D8C3FB0EB68A2326A22F726 /* Infrastructure */,
+				673BB2BA8DEA51074B6FE93B /* Presentation */,
+				79C5A59EB0FF16B57B84C852 /* Services */,
+				0BA6553441CA8D84CE0B64AE /* Theme */,
+				DE92425458CE1CD42C4BEB8D /* Assets.xcassets */,
+				FD67A8732C43C01293203B6C /* Info.plist */,
+			);
+			path = Dogasur;
+			sourceTree = "<group>";
+		};
+		09403E95A1B1E630DB5DD114 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				52637E029AD626E1B74828C5 /* DogasurApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DF16D274BBA67A62C2C2B8B6 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				C327C3A2FDF13903C1176730 /* AppConfig.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		C9FDE074335E75C59DCDE1C7 /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				666D17376FCEB79361D3AC68 /* AppContainer.swift */,
+			);
+			path = DI;
+			sourceTree = "<group>";
+		};
+		75E89AF567F2F420CD137DE9 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				FC8A9E33BAF57D0148985901 /* Auth */,
+				0E9E0A9C85671BBB9E8EE2C7 /* Ble */,
+				4FEA88C7DCECE0924C2736D8 /* Crypto */,
+				28FFFE013CFDE55B5534F657 /* Protocol */,
+				26E65E5B102D0F27804DA0DE /* Rides */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		FC8A9E33BAF57D0148985901 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				BC82FB2A793233F853E34334 /* ApiAuthGateway.swift */,
+				6F7D9862BE8222356A9FAFAD /* AuthApiClient.swift */,
+				8CE96D557AEAE07C596D77DE /* KeychainTokenStore.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		0E9E0A9C85671BBB9E8EE2C7 /* Ble */ = {
+			isa = PBXGroup;
+			children = (
+				C453ADE62B3883C9EDF6D41E /* CoreBluetoothClient.swift */,
+			);
+			path = Ble;
+			sourceTree = "<group>";
+		};
+		4FEA88C7DCECE0924C2736D8 /* Crypto */ = {
+			isa = PBXGroup;
+			children = (
+				87B45F64B9FC27B24AFB89AD /* AesCbc.swift */,
+				33097CB98C0086FF8069F6F4 /* AesCcm.swift */,
+				E81229E339981A01B6E57A94 /* AesCore.swift */,
+				760C5ADA455CAF588C77BB87 /* ByteEncoding.swift */,
+			);
+			path = Crypto;
+			sourceTree = "<group>";
+		};
+		28FFFE013CFDE55B5534F657 /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				56C7BAF711CC85352CA52344 /* Crc16.swift */,
+				2A601EB55DDB1F25D80280C5 /* VehicleTelemetryParser.swift */,
+				E5511B4A5935FC474BA157CD /* YcConstants.swift */,
+				5222C0AD58C15D7A6547EB0B /* YcSession.swift */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		26E65E5B102D0F27804DA0DE /* Rides */ = {
+			isa = PBXGroup;
+			children = (
+				9CC9B9086E463DB40792B805 /* ApiRideGateway.swift */,
+			);
+			path = Rides;
+			sourceTree = "<group>";
+		};
+		238BE461257E49B461951B80 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				14C6536CB44733FA9504B0DB /* Interfaces */,
+				A12757CDF87445B6399D475E /* Models */,
+				D71F70118BD7D6497ECC56C7 /* Clock.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		14C6536CB44733FA9504B0DB /* Interfaces */ = {
+			isa = PBXGroup;
+			children = (
+				DF07BE69C7C014D9CD3B1D08 /* AuthGateway.swift */,
+				8C71C0AFE8265F4EC805D8DE /* BleClient.swift */,
+				3D39AAAD258BF9CBE4EA4195 /* Logger.swift */,
+				3B79A34D48F3531C76F7B711 /* RideGateway.swift */,
+			);
+			path = Interfaces;
+			sourceTree = "<group>";
+		};
+		A12757CDF87445B6399D475E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				963049AEA101D31EA2A8D25E /* Account.swift */,
+				CD4A08D05D94117C647221F8 /* BleModels.swift */,
+				F3BB66B1EF422C736E370853 /* LogEntry.swift */,
+				9948008F8131D6EF8AE6B9A7 /* Ride.swift */,
+				F0B2788EA9129DD8BCD9E1D9 /* VehicleTelemetry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1D8C3FB0EB68A2326A22F726 /* Infrastructure */ = {
+			isa = PBXGroup;
+			children = (
+				CC4151D3DE0674F44E68C591 /* Logging */,
+			);
+			path = Infrastructure;
+			sourceTree = "<group>";
+		};
+		CC4151D3DE0674F44E68C591 /* Logging */ = {
+			isa = PBXGroup;
+			children = (
+				B1065C22837CFC2E6F0F344E /* FileLogStore.swift */,
+				BD840572C55F693A241C8677 /* LogBus.swift */,
+			);
+			path = Logging;
+			sourceTree = "<group>";
+		};
+		673BB2BA8DEA51074B6FE93B /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				6729CEEC91E394E8BAF44C71 /* Components */,
+				C93B6CA139F6378CA69F634F /* Feedback */,
+				9EDE4BEB0EC2A4C8A4B6F838 /* Format */,
+				F86ABECF89617EF9C02898EC /* Screens */,
+				FF42FFB72E322955DB64E80E /* Stores */,
+				613FF593A7327CF17906D853 /* Motion.swift */,
+				4123C0EA4CF460B0C4442AAE /* RootView.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		6729CEEC91E394E8BAF44C71 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				81ECBE8DC1C577A3A07E39C5 /* AppButton.swift */,
+				DA22602F518BC1D50BE0E464 /* AvatarView.swift */,
+				3A06AE930E80CF4B4E253F40 /* BottomSheet.swift */,
+				92AA8F77C0FF3BF91207E2A0 /* BrandMark.swift */,
+				5D59A6234E131A62BFCA077C /* DockView.swift */,
+				7B33C8492AFDE9ABEA8CE316 /* HoldButton.swift */,
+				9D0587ABBE468572E62269D2 /* IconButton.swift */,
+				305198A26A5965D6E516874A /* InstrumentDial.swift */,
+				A9EA77F01FFF59EC1B7BB7D0 /* LabeledField.swift */,
+				FEB763C13E4F8E6E62C9E5A8 /* ListGroup.swift */,
+				6D993D1D900E3F133FFF0838 /* NoticeView.swift */,
+				6EE7D0301FDFFB133E466730 /* ScreenHeader.swift */,
+				2739A161A7DF56893AA46A62 /* SearchField.swift */,
+				8CDE5CC45C300F88993CC24A /* SegmentedControl.swift */,
+				9CAF28D666D5135613D8A3B5 /* SignalBars.swift */,
+				D8593D99E7D7DB3754D8A494 /* StatusPill.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		C93B6CA139F6378CA69F634F /* Feedback */ = {
+			isa = PBXGroup;
+			children = (
+				8F7912721918BF56761C631B /* Haptics.swift */,
+			);
+			path = Feedback;
+			sourceTree = "<group>";
+		};
+		9EDE4BEB0EC2A4C8A4B6F838 /* Format */ = {
+			isa = PBXGroup;
+			children = (
+				F91688C23B462108B42EB45B /* Formatting.swift */,
+			);
+			path = Format;
+			sourceTree = "<group>";
+		};
+		F86ABECF89617EF9C02898EC /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				125FDA64FEED722B7441B695 /* AccountPanelScreen.swift */,
+				4EC55D939A651C0E180C0566 /* AuthScreen.swift */,
+				D994AB1BAC383B2839B30428 /* BootScreen.swift */,
+				86B994011C4A6DADFC43ED19 /* FleetScreen.swift */,
+				71E890C5F7859904B76E3C65 /* NearbyScreen.swift */,
+				310156D8D64189095BEE73A5 /* RideScreen.swift */,
+				F4C682BF837A25C1BCA31927 /* RidesScreen.swift */,
+				DF80FB2885BDC930B97083C1 /* UsersScreen.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		FF42FFB72E322955DB64E80E /* Stores */ = {
+			isa = PBXGroup;
+			children = (
+				BDCA8C3D8F7C19F9428BFC2A /* AuthStore.swift */,
+				062D0012D771B58417306D64 /* BleAccessStore.swift */,
+				93D9F041017EAD021FA4C0C3 /* FleetStore.swift */,
+				248918A7D50CB9D3BB7DE9F9 /* RideLogStore.swift */,
+				39D9126B7753EEC38345721D /* RideStore.swift */,
+				A6F20E21A4E372BF26C68D36 /* ShareLogsStore.swift */,
+				1F5BD1B07C7815DB81851E0A /* TelemetryStore.swift */,
+			);
+			path = Stores;
+			sourceTree = "<group>";
+		};
+		79C5A59EB0FF16B57B84C852 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				3A854BB954B05CA9D77CA977 /* FrameReader.swift */,
+				C763C6B5ACDE7A2FF06DE4C0 /* LockObservation.swift */,
+				2EA84AE42DD9C35CDE8682B0 /* RideEngine.swift */,
+				6A4980D571017338CA6AF64C /* RideIntent.swift */,
+				1E0A0DA26CC3471353EA333F /* RideKeeper.swift */,
+				3C140669DB5B9768C53B5E31 /* RideLiveStatus.swift */,
+				BFB6CAABF538FD41EB9C01CE /* RideOutbox.swift */,
+				6045EAD9BB70877D045DCE8B /* RideReporter.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		0BA6553441CA8D84CE0B64AE /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				6EC05DD1398FD960AA0EA31E /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		AD4FFAB094D58A74E1702840 /* RideWidget */ = {
+			isa = PBXGroup;
+			children = (
+				03BF30F7E3E62509F1F82572 /* Info.plist */,
+				0459C63926CD9BD2DCF66CB5 /* RideAttributes.swift */,
+				AF2B38A5C5F3F8ECF4A64A99 /* RideLiveActivityView.swift */,
+				6A72603BC02086E74F19C444 /* RideWidgetBundle.swift */,
+			);
+			path = RideWidget;
+			sourceTree = "<group>";
+		};
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84337AD8D27FCD69AF2C4FC2 /* Dogasur.app */,
+				1B442E42980596EBCD246D51 /* RideWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				CB82E646F88DBD8B4E123910 /* Dogasur */,
+				AD4FFAB094D58A74E1702840 /* RideWidget */,
+				2F3A6B1E78F896718625FF06 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C4BB4888821B00A15964B0CF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05C09EC688C0B0CDA80A6A7B /* DogasurApp.swift in Sources */,
+				E3CCDC660E72EE2E52EEBF97 /* AppConfig.swift in Sources */,
+				F5D66A64AFB6E47048C9F405 /* AppContainer.swift in Sources */,
+				87B99905638F503E8F227FDC /* ApiAuthGateway.swift in Sources */,
+				59AE9664ED2D328C48D28D00 /* AuthApiClient.swift in Sources */,
+				DB545D221EE3994E84D6CA77 /* KeychainTokenStore.swift in Sources */,
+				6A7598C34E39577636E8E3BD /* CoreBluetoothClient.swift in Sources */,
+				B0AFEF7808ABECC62D023E7B /* AesCbc.swift in Sources */,
+				65E24AB34E0CB9261A0CA3A7 /* AesCcm.swift in Sources */,
+				119652650FC0719834DF4EFB /* AesCore.swift in Sources */,
+				33EABF1B54E2512903BEC848 /* ByteEncoding.swift in Sources */,
+				3106E56262F792F985DD3539 /* Crc16.swift in Sources */,
+				CC9F3C2A341D9CC7C276A286 /* VehicleTelemetryParser.swift in Sources */,
+				E2AB0FB316CA01D8844AF0CD /* YcConstants.swift in Sources */,
+				2D6C46B13A337E21784ED545 /* YcSession.swift in Sources */,
+				80927D1E5111A9DC435855E3 /* ApiRideGateway.swift in Sources */,
+				FA347EECD59E99D58E09B726 /* Clock.swift in Sources */,
+				F76B4E62501BD629425673F4 /* AuthGateway.swift in Sources */,
+				541EBD99F77E03B0ECBE1AD6 /* BleClient.swift in Sources */,
+				E3F1D9F75013BE15D9A8A3E9 /* Logger.swift in Sources */,
+				03FE65760A89A2D63ADFDDE2 /* RideGateway.swift in Sources */,
+				6BDFA4835F4DDA727D81733A /* Account.swift in Sources */,
+				4302FDC6AAFBCA5FF16DFD2F /* BleModels.swift in Sources */,
+				CAD81E7AFB5412C8E20A14AA /* LogEntry.swift in Sources */,
+				4F5433D499AE3763C899CADB /* Ride.swift in Sources */,
+				041C34FEF7DF54DE7D3E738F /* VehicleTelemetry.swift in Sources */,
+				207EE6D628157B7E5087F6E2 /* FileLogStore.swift in Sources */,
+				BD6D5F555093437F92EE1054 /* LogBus.swift in Sources */,
+				6A08E309BCE21D126ABF1B88 /* Motion.swift in Sources */,
+				C4F54D62B5F29161703404C7 /* RootView.swift in Sources */,
+				1E67E25B89EB497BCAD34FEB /* AppButton.swift in Sources */,
+				B497DE35BB80E4926967D821 /* AvatarView.swift in Sources */,
+				DA577F01A0AEF32BD692F08B /* BottomSheet.swift in Sources */,
+				7FDBE62B3C376F8DECA5415B /* BrandMark.swift in Sources */,
+				A2D48075796DA2064E445247 /* DockView.swift in Sources */,
+				927CD5D88FDF5C99D828122E /* HoldButton.swift in Sources */,
+				F92F5DAE9BFA2562A7DA74C0 /* IconButton.swift in Sources */,
+				7DF71CF002C6376571A177E0 /* InstrumentDial.swift in Sources */,
+				9ACBD67500854F9902AA1B0A /* LabeledField.swift in Sources */,
+				CF862B2CD4C070EC3EB3B1CD /* ListGroup.swift in Sources */,
+				7ECFBD0A688B5F54663B3A58 /* NoticeView.swift in Sources */,
+				C5DD22D71EAB86A8F495D30D /* ScreenHeader.swift in Sources */,
+				718854A7B9D09F4A0B94E6D5 /* SearchField.swift in Sources */,
+				B6331ADE9AF4B9932AF4DA5C /* SegmentedControl.swift in Sources */,
+				B22F71F459843162ED319EDA /* SignalBars.swift in Sources */,
+				A28AF899E7BF0C3422058549 /* StatusPill.swift in Sources */,
+				22BF47B065FFCDF95DD69C67 /* Haptics.swift in Sources */,
+				21EB60EA79310502D9EDEFAC /* Formatting.swift in Sources */,
+				0FC5B3326EDAC7DC4397DA8E /* AccountPanelScreen.swift in Sources */,
+				1098E542B32F6E679ACA5CB2 /* AuthScreen.swift in Sources */,
+				E3062B185B7966DD642BBFAF /* BootScreen.swift in Sources */,
+				2FEB34B36AC3A827FCD08FE7 /* FleetScreen.swift in Sources */,
+				7F9F77752F3DADB4497B5791 /* NearbyScreen.swift in Sources */,
+				545A6B09F50EE87325CD2545 /* RideScreen.swift in Sources */,
+				DC20682382DB32413F607DE9 /* RidesScreen.swift in Sources */,
+				D93D71A5801FF1F8B48BEEB7 /* UsersScreen.swift in Sources */,
+				EEEBCCF8D38FAB32CA75619B /* AuthStore.swift in Sources */,
+				510A1A4351337F42F15D24CF /* BleAccessStore.swift in Sources */,
+				5238FD9B1898F9BCA8451558 /* FleetStore.swift in Sources */,
+				2F643CD68C08CEC26926D5AD /* RideLogStore.swift in Sources */,
+				EE1AC87AC39F601D7188F3C7 /* RideStore.swift in Sources */,
+				A422CF2BD0F6307BD7EAE713 /* ShareLogsStore.swift in Sources */,
+				EBD1125C62B4D469081D0BEE /* TelemetryStore.swift in Sources */,
+				56F10AFDF48D307245FDAE1C /* FrameReader.swift in Sources */,
+				C688FBB3A706632B78D1CC5C /* LockObservation.swift in Sources */,
+				79A78235C82B9FF4215CFC89 /* RideEngine.swift in Sources */,
+				37AFB3B29F8D875C4E338119 /* RideIntent.swift in Sources */,
+				E6C63901D6EF8BECBAA0B40C /* RideKeeper.swift in Sources */,
+				437DA6C310FEAE4510E1C07F /* RideLiveStatus.swift in Sources */,
+				DDCA2B487A1B9A4893F6520D /* RideOutbox.swift in Sources */,
+				F8F59CCF3E5CE0A9A5212445 /* RideReporter.swift in Sources */,
+				8082D60B525D59474DC33142 /* Theme.swift in Sources */,
+				E49BCC03D51D6C82774CC50F /* RideAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F7040D054E4E9E15DB5CF3C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F504198EF554BD24DF7E2CD8 /* RideAttributes.swift in Sources */,
+				E9D63755D584DB8D2B5698A0 /* RideLiveActivityView.swift in Sources */,
+				5ABED6F63066492C244931DB /* RideWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A7038E4A87C41D16E1411BF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				295951D034DE566A89B88568 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E553BC4678BB10ACDC7F1AE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		44086AC38F580DDA340DB7B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03C405F852F0E774A00A664D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BAE1492BDE49D13FF7E211EB /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0914D3F140A47BD4EFEE91FB /* RideWidgetExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51706C2E79528CC907140437 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0661F517A86C8F5C87C0EDBA /* RideWidgetExtension */;
+			targetProxy = 739A6A3F4C1C3074278D4186 /* PBXContainerItemProxy */;
+		};
+		E3435DDA2687639586BF0B70 /* Dogasur */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1D97B77EAD2380603A3F2A82 /* Build configuration list for PBXNativeTarget "Dogasur" */;
+			buildPhases = (
+				C4BB4888821B00A15964B0CF /* Sources */,
+				44086AC38F580DDA340DB7B6 /* Frameworks */,
+				4A7038E4A87C41D16E1411BF /* Resources */,
+				BAE1492BDE49D13FF7E211EB /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				51706C2E79528CC907140437 /* PBXTargetDependency */,
+			);
+			name = Dogasur;
+			productReference = 84337AD8D27FCD69AF2C4FC2 /* Dogasur.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0661F517A86C8F5C87C0EDBA /* RideWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B429FCF8E65333911689421 /* Build configuration list for PBXNativeTarget "RideWidgetExtension" */;
+			buildPhases = (
+				F7040D054E4E9E15DB5CF3C1 /* Sources */,
+				03C405F852F0E774A00A664D /* Frameworks */,
+				8E553BC4678BB10ACDC7F1AE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RideWidgetExtension;
+			productReference = 1B442E42980596EBCD246D51 /* RideWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E3435DDA2687639586BF0B70 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					0661F517A86C8F5C87C0EDBA = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "Dogasur" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70 /* Dogasur */,
+				0661F517A86C8F5C87C0EDBA /* RideWidgetExtension */,
+			);
+		};
+		4A43692AD8BCEEB8B727C85B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0615050D04BD2DC4E6CFFAFF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Dogasur/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudarshan.dogasur;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F6BAC4A516C70E3DCDCADAFC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RideWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudarshan.dogasur.ridewidget;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C28449456A5A705A7479770B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2761849A6D0E26CA4E1817A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Dogasur/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudarshan.dogasur;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2400F71B974292CB576F1869 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RideWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks");
+				MARKETING_VERSION = 3.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudarshan.dogasur.ridewidget;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject \"Dogasur\" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A43692AD8BCEEB8B727C85B /* Debug */,
+				C28449456A5A705A7479770B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1D97B77EAD2380603A3F2A82 /* Build configuration list for PBXNativeTarget \"Dogasur\" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0615050D04BD2DC4E6CFFAFF /* Debug */,
+				2761849A6D0E26CA4E1817A1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8B429FCF8E65333911689421 /* Build configuration list for PBXNativeTarget \"RideWidgetExtension\" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6BAC4A516C70E3DCDCADAFC /* Debug */,
+				2400F71B974292CB576F1869 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

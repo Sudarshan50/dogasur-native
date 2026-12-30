@@ -1,0 +1,49 @@
+name: Android
+
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: android
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Inject build config
+        run: |
+          cat > local.properties <<EOF
+          sdk.dir=$ANDROID_HOME
+          AUTH_API_URL=${{ secrets.AUTH_API_URL }}
+          LOG_SHARE_PASSWORD=${{ secrets.LOG_SHARE_PASSWORD }}
+          YC_DEFAULT_KEY_HEX=${{ secrets.YC_DEFAULT_KEY_HEX }}
+          YUMA_SDK_KEY_HEX=${{ secrets.YUMA_SDK_KEY_HEX }}
+          YUMA_SDK_NONCE_HEX=${{ secrets.YUMA_SDK_NONCE_HEX }}
+          EOF
+
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dogasur-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14

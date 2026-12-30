@@ -1,0 +1,14 @@
+# Secrets — never commit real values
+ios/Dogasur/Config/Secrets.swift
+android/local.properties
+
+# Build output
+android/app/build/
+android/.gradle/
+ios/build/
+ios/DerivedData/
+ios/Dogasur.xcodeproj/xcuserdata/
+ios/Dogasur.xcodeproj/project.xcworkspace/xcuserdata/
+
+# OS noise
+.DS_Store
