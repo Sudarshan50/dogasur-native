@@ -48,7 +48,6 @@ physical device — the simulator has no Bluetooth.
 ```
 Dogasur/
 ├── Config/AppConfig.swift          # single source of truth for env values (SRP)
-│   └── Secrets.swift               # build-time injected (git-ignored)
 ├── Domain/                         # models + protocols, framework-agnostic
 │   ├── Models/                     # BleDevice, CryptoMode, VehicleTelemetry, Account, Ride, LogEntry
 │   └── Interfaces/                 # BleClient, Logger/LogReader, AuthGateway, RideGateway (DIP)

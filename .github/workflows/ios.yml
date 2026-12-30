@@ -16,17 +16,12 @@ jobs:
 
       - name: Inject secrets
         run: |
-          cat > ios/Dogasur/Config/Secrets.swift <<EOF
-          import Foundation
-
-          enum Secrets {
-              static let authApiUrl = "${{ secrets.AUTH_API_URL }}"
-              static let logSharePassword = "${{ secrets.LOG_SHARE_PASSWORD }}"
-              static let ycDefaultKeyHex = "${{ secrets.YC_DEFAULT_KEY_HEX }}"
-              static let yumaSdkKeyHex = "${{ secrets.YUMA_SDK_KEY_HEX }}"
-              static let yumaSdkNonceHex = "${{ secrets.YUMA_SDK_NONCE_HEX }}"
-          }
-          EOF
+          CFG=ios/Dogasur/Config/AppConfig.swift
+          sed -i '' "s|__AUTH_API_URL__|${{ secrets.AUTH_API_URL }}|g" $CFG
+          sed -i '' "s|__LOG_SHARE_PASSWORD__|${{ secrets.LOG_SHARE_PASSWORD }}|g" $CFG
+          sed -i '' "s|__YC_DEFAULT_KEY_HEX__|${{ secrets.YC_DEFAULT_KEY_HEX }}|g" $CFG
+          sed -i '' "s|__YUMA_SDK_KEY_HEX__|${{ secrets.YUMA_SDK_KEY_HEX }}|g" $CFG
+          sed -i '' "s|__YUMA_SDK_NONCE_HEX__|${{ secrets.YUMA_SDK_NONCE_HEX }}|g" $CFG
 
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer

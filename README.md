@@ -16,8 +16,7 @@ design language (the signature dial: listening sweep → open-rim battery gauge)
 
 Secrets are **not** in this repo — they're injected per environment:
 
-- **iOS**: copy `ios/Dogasur/Config/Secrets.example.swift` → `Secrets.swift`, fill
-  in values, then build the `Dogasur` scheme (iOS 16.2+).
+- **iOS**: edit the placeholders in `ios/Dogasur/Config/AppConfig.swift`, then build the `Dogasur` scheme (iOS 16.2+).
 - **Android**: copy `android/local.properties.example` → `android/local.properties`,
   fill in values, then `./gradlew :app:assembleDebug`.
 
