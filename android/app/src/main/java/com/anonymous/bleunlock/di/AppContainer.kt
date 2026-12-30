@@ -44,7 +44,7 @@ class AppContainer(context: Context) {
         baseUrl = BuildConfig.AUTH_API_URL.trimEnd('/'),
         tokens = tokens,
         logger = logger,
-        clientVersion = BuildConfig.VERSION_NAME,
+        clientVersion = BuildConfig.CLIENT_VERSION,
     )
     val auth: AuthGateway = ApiAuthGateway(api, tokens, logger)
     val rides: RideGateway = ApiRideGateway(api)

@@ -29,6 +29,7 @@ android {
         versionCode = 5
         versionName = "3.0.1"
 
+        buildConfigField("String", "CLIENT_VERSION", "\"3.0.1\"")
         buildConfigField("String", "AUTH_API_URL", "\"${loadLocalProperty("AUTH_API_URL", "http://127.0.0.1:8787")}\"")
         buildConfigField("String", "BLE_SERVICE_UUID", "\"${loadLocalProperty("BLE_SERVICE_UUID", "6e400001-b5a3-f393-e0a9-e50e24dcca9e")}\"")
         buildConfigField("String", "BLE_WRITE_CHARACTERISTIC_UUID", "\"${loadLocalProperty("BLE_WRITE_CHARACTERISTIC_UUID", "6e400002-b5a3-f393-e0a9-e50e24dcca9e")}\"")
