@@ -5,9 +5,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 
-private fun statusBody(vararg tlv: Byte): ByteArray {
-    val declared = tlv.size
-    return byteArrayOf(0x00, 0x00, 0x49, 0x44, 0x52, ((declared shr 8) and 0xff).toByte(), (declared and 0xff).toByte()) + tlv
+private fun statusBody(vararg tlvs: ByteArray): ByteArray {
+    val payload = tlvs.fold(ByteArray(0)) { acc, bytes -> acc + bytes }
+    val declared = payload.size
+    return byteArrayOf(0x00, 0x00, 0x49, 0x44, 0x52, ((declared shr 8) and 0xff).toByte(), (declared and 0xff).toByte()) + payload
 }
 
 private fun tlv(tag: Int, vararg value: Byte): ByteArray =
