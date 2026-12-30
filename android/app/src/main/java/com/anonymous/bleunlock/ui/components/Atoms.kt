@@ -41,13 +41,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalTextStyle
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -108,18 +109,18 @@ fun DogasurText(
     modifier: Modifier = Modifier,
     maxLines: Int = Int.MAX_VALUE,
     tabular: Boolean = false,
-    align: androidx.compose.ui.text.style.TextAlign? = null,
+    align: TextAlign? = null,
 ) {
     BasicText(
         text = text,
         modifier = modifier,
         maxLines = maxLines,
-        style = TextStyle(
+        style = LocalTextStyle.current.copy(
             color = color,
             fontSize = size,
             fontWeight = weight,
             letterSpacing = tracking.sp,
-            textAlign = align,
+            textAlign = align ?: TextAlign.Unspecified,
             fontFeatureSettings = if (tabular) "tnum" else null,
         ),
     )

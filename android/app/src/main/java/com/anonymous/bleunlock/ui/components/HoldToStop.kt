@@ -147,13 +147,12 @@ fun HoldToStop(
                     fillJob.cancel()
                     val heldMs = android.os.SystemClock.elapsedRealtime() - downAt
                     if (owned && heldMs >= holdMs) {
-                        progress.snapTo(1f)
+                        scope.launch { progress.snapTo(1f) }
                         haptic(view, Feedback.COMMIT)
                         nudge = false
                         onComplete()
                     } else {
-                        // Early release or leave-by-12dp cancels; a quick tap nudges.
-                        progress.animateTo(0f, tween(Motion.BASE_MS, easing = Motion.Entrance))
+                        scope.launch { progress.animateTo(0f, tween(Motion.BASE_MS, easing = Motion.Entrance)) }
                         nudge = true
                     }
                 }

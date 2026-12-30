@@ -149,8 +149,10 @@ struct InstrumentDial<Center: View, Gap: View>: View {
         var path = Path()
         for index in 0 ... 4 {
             let angle = (arcRotation + arcSweep * Double(index) / 4) * .pi / 180
-            let inner = CGPoint(x: center.x + (radius - 2.5) * cos(angle), y: center.y + (radius - 2.5) * sin(angle))
-            let outer = CGPoint(x: center.x + (radius + 2.5) * cos(angle), y: center.y + (radius + 2.5) * sin(angle))
+            let cosA = CGFloat(cos(angle))
+            let sinA = CGFloat(sin(angle))
+            let inner = CGPoint(x: center.x + (radius - 2.5) * cosA, y: center.y + (radius - 2.5) * sinA)
+            let outer = CGPoint(x: center.x + (radius + 2.5) * cosA, y: center.y + (radius + 2.5) * sinA)
             path.move(to: inner)
             path.addLine(to: outer)
         }

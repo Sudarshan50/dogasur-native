@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -697,4 +698,4 @@ private fun FleetSection(
 }
 
 private fun Modifier.alphaIf(condition: Boolean, alpha: Float): Modifier =
-    if (condition) this.then(androidx.compose.ui.draw.alpha(alpha)) else this
+    if (condition) this.then(Modifier.alpha(alpha)) else this
