@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +42,8 @@ import com.anonymous.bleunlock.ui.theme.Radii
 import com.anonymous.bleunlock.ui.theme.Spacing
 import com.anonymous.bleunlock.ui.theme.Type
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 private const val HOLD_MS = 1_100
 private const val LEAVE_CANCEL_DP = 12
@@ -66,6 +69,7 @@ fun HoldToStop(
     onAccessibleActivate: (() -> Unit)? = null,
 ) {
     val view = LocalView.current
+    val scope = rememberCoroutineScope()
     val progress = remember { Animatable(0f) }
     var nudge by remember { mutableStateOf(false) }
     val blocked = loading || !enabled
@@ -119,30 +123,28 @@ fun HoldToStop(
                     // Completion is decided from monotonic pointer-down time + continued ownership (finding 24).
                     val downAt = android.os.SystemClock.elapsedRealtime()
                     var owned = true
-                    kotlinx.coroutines.coroutineScope {
-                        // The fill animation is a child of this scope; pointer events are collected on the outer one.
-                        val fillJob = launch {
-                            progress.animateTo(1f, tween(holdMs, easing = LinearEasing))
-                        }
-                        while (owned) {
-                            val held = android.os.SystemClock.elapsedRealtime() - downAt
-                            if (held >= holdMs) break
-                            val event = kotlinx.coroutines.withTimeoutOrNull(50) { awaitPointerEvent() } ?: continue
-                            val main = event.changes.firstOrNull { it.id == down.id } ?: event.changes.first()
-                            if (!main.pressed) {
-                                owned = false
-                                break
-                            }
-                            val outside = main.position.x < -leavePx || main.position.x > size.width + leavePx ||
-                                main.position.y < -leavePx || main.position.y > size.height + leavePx
-                            if (outside) {
-                                main.consume()
-                                owned = false
-                                break
-                            }
-                        }
-                        fillJob.cancel()
+                    // The fill animation runs on the composable scope; pointer events are collected here.
+                    val fillJob = scope.launch {
+                        progress.animateTo(1f, tween(holdMs, easing = LinearEasing))
                     }
+                    while (owned) {
+                        val held = android.os.SystemClock.elapsedRealtime() - downAt
+                        if (held >= holdMs) break
+                        val event = withTimeoutOrNull(50) { awaitPointerEvent() } ?: continue
+                        val main = event.changes.firstOrNull { it.id == down.id } ?: event.changes.first()
+                        if (!main.pressed) {
+                            owned = false
+                            break
+                        }
+                        val outside = main.position.x < -leavePx || main.position.x > size.width + leavePx ||
+                            main.position.y < -leavePx || main.position.y > size.height + leavePx
+                        if (outside) {
+                            main.consume()
+                            owned = false
+                            break
+                        }
+                    }
+                    fillJob.cancel()
                     val heldMs = android.os.SystemClock.elapsedRealtime() - downAt
                     if (owned && heldMs >= holdMs) {
                         progress.snapTo(1f)

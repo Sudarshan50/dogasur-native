@@ -143,19 +143,24 @@ struct InstrumentDial<Center: View, Gap: View>: View {
         return 1 + (open - 1) * openness
     }
 
+    private func tickPath(in canvasSize: CGSize) -> Path {
+        let center = CGPoint(x: canvasSize.width / 2, y: canvasSize.height / 2)
+        let radius = size * 0.435
+        var path = Path()
+        for index in 0 ... 4 {
+            let angle = (arcRotation + arcSweep * Double(index) / 4) * .pi / 180
+            let inner = CGPoint(x: center.x + (radius - 2.5) * cos(angle), y: center.y + (radius - 2.5) * sin(angle))
+            let outer = CGPoint(x: center.x + (radius + 2.5) * cos(angle), y: center.y + (radius + 2.5) * sin(angle))
+            path.move(to: inner)
+            path.addLine(to: outer)
+        }
+        return path
+    }
+
     private var indexTicks: some View {
         Canvas { context, canvasSize in
-            let center = CGPoint(x: canvasSize.width / 2, y: canvasSize.height / 2)
-            let radius = size * 0.435
-            for index in 0 ... 4 {
-                let angle = (arcRotation + arcSweep * Double(index) / 4) * .pi / 180
-                let inner = CGPoint(x: center.x + (radius - 2.5) * cos(angle), y: center.y + (radius - 2.5) * sin(angle))
-                let outer = CGPoint(x: center.x + (radius + 2.5) * cos(angle), y: center.y + (radius + 2.5) * sin(angle))
-                var tick = Path()
-                tick.move(to: inner)
-                tick.addLine(to: outer)
-                context.stroke(tick, with: .color(Theme.colors.textTertiary), style: StrokeStyle(lineWidth: 1, lineCap: .round))
-            }
+            let path = tickPath(in: canvasSize)
+            context.stroke(path, with: .color(Theme.colors.textTertiary), style: StrokeStyle(lineWidth: 1, lineCap: .round))
         }
         .opacity(openness)
     }
