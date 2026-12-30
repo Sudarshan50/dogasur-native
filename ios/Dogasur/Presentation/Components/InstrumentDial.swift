@@ -143,17 +143,7 @@ struct InstrumentDial<Center: View, Gap: View>: View {
         return 1 + (open - 1) * openness
     }
 
-    @ViewBuilder
-    private func rideDial(charge: Double?, tint: Color, fresh: Bool, contracting: Bool) -> some View {
-        let stroke = max(1, size * 0.032)
-        let track = Circle()
-            .trim(from: 0, to: arcTrimEnd)
-            .rotation(.degrees(arcRotation))
-
-        track
-            .stroke(Theme.colors.surfaceHigh, style: StrokeStyle(lineWidth: stroke, lineCap: .round))
-
-        // Five 1×5 index strokes at 0/25/50/75/100%.
+    private var indexTicks: some View {
         Canvas { context, canvasSize in
             let center = CGPoint(x: canvasSize.width / 2, y: canvasSize.height / 2)
             let radius = size * 0.435
@@ -168,22 +158,38 @@ struct InstrumentDial<Center: View, Gap: View>: View {
             }
         }
         .opacity(openness)
+    }
+
+    @ViewBuilder
+    private func chargeArc(stroke: CGFloat, tint: Color) -> some View {
+        if glowVisible {
+            let glowStart = max(0, displayedCharge - 8 / arcSweep) * (arcSweep / 360) * openness
+            let glowEnd = displayedCharge * (arcSweep / 360) * openness
+            Circle()
+                .trim(from: glowStart, to: glowEnd)
+                .rotation(.degrees(arcRotation))
+                .stroke(tint.opacity(0.16), style: StrokeStyle(lineWidth: stroke * 2, lineCap: .round))
+                .blur(radius: 4)
+        }
+        Circle()
+            .trim(from: 0, to: displayedCharge * (arcSweep / 360) * openness)
+            .rotation(.degrees(arcRotation))
+            .stroke(tint, style: StrokeStyle(lineWidth: stroke, lineCap: .round))
+    }
+
+    @ViewBuilder
+    private func rideDial(charge: Double?, tint: Color, fresh: Bool, contracting: Bool) -> some View {
+        let stroke = max(1, size * 0.032)
+
+        Circle()
+            .trim(from: 0, to: arcTrimEnd)
+            .rotation(.degrees(arcRotation))
+            .stroke(Theme.colors.surfaceHigh, style: StrokeStyle(lineWidth: stroke, lineCap: .round))
+
+        indexTicks
 
         if charge != nil && fresh {
-            // M10 trailing 8° glow (16%, blur 4) — expires 160ms after the first sweep.
-            if glowVisible {
-                let glowStart = max(0, displayedCharge - 8 / arcSweep) * (arcSweep / 360) * openness
-                let glowEnd = displayedCharge * (arcSweep / 360) * openness
-                Circle()
-                    .trim(from: glowStart, to: glowEnd)
-                    .rotation(.degrees(arcRotation))
-                    .stroke(tint.opacity(0.16), style: StrokeStyle(lineWidth: stroke * 2, lineCap: .round))
-                    .blur(radius: 4)
-            }
-            Circle()
-                .trim(from: 0, to: displayedCharge * (arcSweep / 360) * openness)
-                .rotation(.degrees(arcRotation))
-                .stroke(tint, style: StrokeStyle(lineWidth: stroke, lineCap: .round))
+            chargeArc(stroke: stroke, tint: tint)
         }
 
         center()

@@ -38,7 +38,7 @@ fun aesCbcCrypt(key: ByteArray, iv: ByteArray, data: ByteArray, encrypt: Boolean
 
 private const val CCM_TAG_LEN = 4
 
-private fun xor(a: ByteArray, b: ByteArray): ByteArray = ByteArray(a.size) { (a[i].toInt() xor b[i].toInt()).toByte() }
+private fun xor(a: ByteArray, b: ByteArray): ByteArray = ByteArray(a.size) { i -> (a[i].toInt() xor b[i].toInt()).toByte() }
 
 /** Splits `data` into zero-padded 16-byte blocks. */
 private fun toBlocks(data: ByteArray): List<ByteArray> {

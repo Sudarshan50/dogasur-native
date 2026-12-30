@@ -20,21 +20,28 @@ const val STALE_AFTER_MS = 7_500L
  */
 class ObservationBuffer {
 
+    private interface TimedSample {
+        val receiveSeq: Long
+        val monotonicMillis: Long
+        val utcMillis: Long
+        val linkEpoch: Long
+    }
+
     private class Sample(
         val value: Double,
-        val receiveSeq: Long,
-        val monotonicMillis: Long,
-        val utcMillis: Long,
-        val linkEpoch: Long,
-    )
+        override val receiveSeq: Long,
+        override val monotonicMillis: Long,
+        override val utcMillis: Long,
+        override val linkEpoch: Long,
+    ) : TimedSample
 
     private class TextSample(
         val value: String,
-        val receiveSeq: Long,
-        val monotonicMillis: Long,
-        val utcMillis: Long,
-        val linkEpoch: Long,
-    )
+        override val receiveSeq: Long,
+        override val monotonicMillis: Long,
+        override val utcMillis: Long,
+        override val linkEpoch: Long,
+    ) : TimedSample
 
     private var rideID: String? = null
     private var receiveSeq = 0L
@@ -154,7 +161,7 @@ class ObservationBuffer {
             return sample.value
         }
 
-        val freshest = (numbers.values + texts.values).filter { it.linkEpoch != brokenEpoch && now - it.monotonicMillis <= STALE_AFTER_MS }
+        val freshest: TimedSample? = (numbers.values + texts.values).filter { it.linkEpoch != brokenEpoch && now - it.monotonicMillis <= STALE_AFTER_MS }
             .maxByOrNull { it.monotonicMillis }
         if (freshest == null) {
             _snapshot.value = null

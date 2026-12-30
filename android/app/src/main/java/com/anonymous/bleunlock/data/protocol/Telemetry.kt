@@ -62,7 +62,7 @@ fun parseStatusPacket(body: ByteArray): StatusPacket? {
         packCurrent = offset(u(tlv[IgsTlv.BMS_PACK_CURRENT], 4), 0.01, 655.0),
         packTempC = offset(u(tlv[IgsTlv.BMS_TEMPERATURE], 2), 0.25, 30.0),
         bmsState = bmsState(u(tlv[IgsTlv.BMS_STATE], 1)),
-        thermalRunaway = thermal?.let { it != 0 },
+        thermalRunaway = thermal?.let { it != 0L },
         mcsTempC = offset(u(tlv[IgsTlv.MCS_TEMPERATURE], 1), 1.0, 50.0),
         mcuState = mcuState(u(tlv[IgsTlv.MCU_STATE], 1)),
         operatingMode = operatingMode(u(tlv[IgsTlv.OPERATING_MODE], 1)),
@@ -70,8 +70,8 @@ fun parseStatusPacket(body: ByteArray): StatusPacket? {
         externalBatteryV = scale(u(tlv[IgsTlv.EXTERNAL_BATTERY_VOLTAGE], 2), 0.01),
         internalCharging = charging?.let { it != 0L },
         gsmSignal = gsm?.toInt(),
-        ignitionOn = ignition?.let { it != 0 },
-        wheelLocked = wheel?.let { it != 0 },
+        ignitionOn = ignition?.let { it != 0L },
+        wheelLocked = wheel?.let { it != 0L },
     )
     telemetry = telemetry.copy(faultActive = isFaultActive(telemetry))
     return StatusPacket(telemetry, ignition?.toInt(), wheel?.toInt())

@@ -26,6 +26,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -258,7 +262,7 @@ fun LiveDot(color: Color = DogasurColors.Accent, active: Boolean = true, size: D
         if (active) {
             Box(
                 modifier = Modifier
-                    .size(6.dp + halo * 8.dp)
+                    .size((6f + halo * 8f).dp)
                     .clip(CircleShape)
                     .background(color.copy(alpha = 0.22f * (1f - halo))),
             )
@@ -297,9 +301,9 @@ enum class NoticeTone { INFO, WARNING, PROBLEM }
 @Composable
 fun DogasurNotice(tone: NoticeTone, text: String, title: String? = null, modifier: Modifier = Modifier) {
     val (icon, color, background, border) = when (tone) {
-        NoticeTone.INFO -> Quad(androidx.compose.material.icons.Icons.Filled.Info, DogasurColors.TextSecondary, DogasurColors.SurfaceHigh, DogasurColors.Border)
-        NoticeTone.WARNING -> Quad(androidx.compose.material.icons.Icons.Filled.Warning, DogasurColors.Warning, DogasurColors.WarningSoft, Color.Transparent)
-        NoticeTone.PROBLEM -> Quad(androidx.compose.material.icons.Icons.Filled.Error, DogasurColors.Danger, DogasurColors.DangerSoft, Color.Transparent)
+        NoticeTone.INFO -> Quad(Icons.Filled.Info, DogasurColors.TextSecondary, DogasurColors.SurfaceHigh, DogasurColors.Border)
+        NoticeTone.WARNING -> Quad(Icons.Filled.Warning, DogasurColors.Warning, DogasurColors.WarningSoft, Color.Transparent)
+        NoticeTone.PROBLEM -> Quad(Icons.Filled.Error, DogasurColors.Danger, DogasurColors.DangerSoft, Color.Transparent)
     }
     Row(
         modifier = modifier
